@@ -1,3 +1,5 @@
+import { migratedPostUrl } from "@/lib/writing";
+import { BLOG_URL } from "@/data/blogSite";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import TextLink from "@/components/ui/TextLink";
@@ -26,7 +28,7 @@ export function WritingPreviewFrame({
                 </div>
                 {children}
                 <div className={styles.more} data-entrance="heading">
-                    <TextLink href="/writing" className={styles.link}>
+                    <TextLink href={BLOG_URL} className={styles.link}>
                         전체 글 보기 <span aria-hidden="true">›</span>
                     </TextLink>
                 </div>
@@ -58,17 +60,14 @@ export default function Section3({
                             (post.detail_link?.startsWith("http")
                                 ? post.detail_link
                                 : `https://velog.io${post.detail_link?.startsWith("/") ? "" : "/"}${post.detail_link}`);
-                        const href = post.slug
-                            ? `/blog/${encodeURIComponent(post.slug)}`
-                            : sourceHref;
-                        const internal = href.startsWith("/blog/");
+                        const href = (post.slug && migratedPostUrl(post.slug)) || sourceHref;
                         return (
                             <li key={post.id ?? post.detail_link}>
                                 <Link
                                     href={href}
                                     className={styles.articleRow}
-                                    target={internal ? undefined : "_blank"}
-                                    rel={internal ? undefined : "noopener noreferrer"}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                 >
                                     <div>
                                         <h3>{post.title}</h3>

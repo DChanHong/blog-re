@@ -1,5 +1,6 @@
 "use client";
 
+import { BLOG_URL } from "@/data/blogSite";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "@/components/ui/ThemeToggle";
@@ -7,7 +8,7 @@ import { personalInfoData } from "@/data/careerData";
 
 const links = [
     { href: "/work", label: "Projects" },
-    { href: "/writing", label: "Writing" },
+    { href: BLOG_URL, label: "Writing" },
     { href: "/resume", label: "Resume" },
 ];
 
@@ -29,8 +30,7 @@ export default function Header() {
                     {links.map(({ href, label }) => {
                         const active =
                             pathname === href ||
-                            (href === "/work" && pathname.startsWith("/project/")) ||
-                            (href === "/writing" && pathname.startsWith("/blog/"));
+                            (href === "/work" && pathname.startsWith("/project/"));
                         return (
                             <Link key={href} href={href} aria-current={active ? "page" : undefined}>
                                 {label}
