@@ -57,7 +57,7 @@ export function createOrganizationJsonLd(): JsonLdSchema {
     };
 }
 
-// 홈 페이지에 사용할 WebSite 스키마를 만들고, 블로그 검색 액션을 연결한다.
+// 포트폴리오 홈의 WebSite 스키마.
 export function createWebSiteJsonLd(): JsonLdSchema {
     const siteUrl = getCanonicalUrl("/");
 
@@ -70,17 +70,6 @@ export function createWebSiteJsonLd(): JsonLdSchema {
         inLanguage: LANGUAGE,
         publisher: {
             "@id": hashId(siteUrl, "organization"),
-        },
-        potentialAction: {
-            "@type": "SearchAction",
-            target: {
-                "@type": "EntryPoint",
-                urlTemplate: `${absoluteUrl("/writing")}?search={search_term_string}`,
-            },
-            "query-input": {
-                "@type": "PropertyValueSpecification",
-                valueName: "search_term_string",
-            },
         },
     };
 }

@@ -1,3 +1,4 @@
+import { BLOG_URL } from "@/data/blogSite";
 import TextLink from "@/components/ui/TextLink";
 import { personalInfoData } from "@/data/careerData";
 
@@ -16,7 +17,7 @@ export default function Footer() {
                             <TextLink href="/work">프로젝트</TextLink>
                         </li>
                         <li>
-                            <TextLink href="/writing">글</TextLink>
+                            <TextLink href={BLOG_URL}>글</TextLink>
                         </li>
                         <li>
                             <TextLink href="/resume">이력서</TextLink>
